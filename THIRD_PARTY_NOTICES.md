@@ -1,5 +1,9 @@
 # 第三方组件声明
 
+本项目自有代码（`app/`、`scripts/`）按 GPL-3.0-or-later 许可，见根目录 `LICENSE`；
+文档按 GPL-3.0-or-later 或 CC BY-NC-SA 4.0 双许可，见 `docs/LICENSE.md`。
+下列第三方组件仍遵循各自的上游许可。
+
 APK 本身只含 AndroidX / Material（Apache-2.0）与自有代码，不含运行时。
 下列运行时组件随 `dsh-opencode-runtime-*.tar.gz` 单独分发；proot 仅重命名
 `DT_NEEDED` 字符串以便放进 rootfs（未改变逻辑）：

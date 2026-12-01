@@ -115,10 +115,10 @@
     <string name="mode_system">跟随系统</string>
     <string name="mode_light">亮色</string>
     <string name="mode_dark">暗色</string>
-    <string name="appearance_md">Material 版本</string>
+    <string name="appearance_md">Material Design 版本</string>
     <string name="ui_scale">UI 大小</string>
     <string name="ui_scale_value">当前：%1$d%%（拖动滑块后生效）</string>
-    <string name="appearance_restart_note">切换 Material 版本会重建界面，服务状态不受影响。</string>
+    <string name="appearance_restart_note">切换 Material Design 版本会重建界面，服务状态不受影响。</string>
 
     <string name="runtime_title">运行时管理</string>
     <string name="runtime_not_installed">未安装运行时</string>

@@ -19,14 +19,16 @@ import java.util.List;
 
 /**
  * Material generation selection. Support is detected on every process start
- * (never read from config): MD2 and MD3 are always available, MD You needs the
- * platform dynamic-color capability.
+ * (never read from config): MD1, MD2 and MD3 are always available, MD You needs
+ * the platform dynamic-color capability.
  */
 public final class ThemeManager {
     public static final int MD2 = 0;
     public static final int MD3 = 1;
     public static final int MDYOU = 2;
     public static final int MD3_EXPRESSIVE = 3;
+    /** Kept at 4 so existing persisted MD2/MD3/MD You values keep their meaning. */
+    public static final int MD1 = 4;
 
     public static final String MODE_SYSTEM = "system";
     public static final String MODE_LIGHT = "light";
@@ -50,6 +52,7 @@ public final class ThemeManager {
         List<Integer> cached = cachedSupport;
         if (cached != null) return cached;
         List<Integer> list = new ArrayList<>();
+        list.add(MD1);
         list.add(MD2);
         list.add(MD3);
         boolean dynamic = false;
@@ -152,6 +155,7 @@ public final class ThemeManager {
 
     public static int themeRes(int md) {
         switch (md) {
+            case MD1: return R.style.Theme_DSHOC_MD1;
             case MD2: return R.style.Theme_DSHOC_MD2;
             case MDYOU: return R.style.Theme_DSHOC_MDYou;
             case MD3_EXPRESSIVE: return R.style.Theme_DSHOC_MD3Expressive;
@@ -161,6 +165,7 @@ public final class ThemeManager {
 
     public static String label(int md) {
         switch (md) {
+            case MD1: return "MD1";
             case MD2: return "MD2";
             case MDYOU: return "MD You";
             case MD3_EXPRESSIVE: return "MD3 Expressive";
@@ -170,6 +175,7 @@ public final class ThemeManager {
 
     public static String describe(int md) {
         switch (md) {
+            case MD1: return "Material Design 1（AppCompat 外观）";
             case MD2: return "Material Design 2";
             case MDYOU: return "Material 3 + 动态取色（Android 12+）";
             case MD3_EXPRESSIVE: return "Material 3 Expressive + 动态取色（Android 16+）";

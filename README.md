@@ -4,12 +4,12 @@
 免 root、免 Termux：运行时是独立的 Linux arm64 离线包（proot 容器），
 APK 本身不含运行时，由用户在「运行时」页导入。
 
-> 1.0.0 起运行时与 App 分离：APK 约 8MB；运行时归档
-> `dsh-opencode-runtime-1.0.0-arm64.tar.gz` 单独发布/由脚本生成。
+> 当前版本：App **1.0.1**，运行时 **1.0.0**。自 1.0.0 起运行时与 App 分离：
+> APK 约 8MB；运行时归档 `dsh-opencode-runtime-1.0.0-arm64.tar.gz` 单独发布/由脚本生成。
 
 - Material 多标签：**运行时 / Agent / SSH / FTP / 外观**；Agent 标签内同时管理 DSH 与 OpenCode；
   标题栏右侧「查看日志」；未导入运行时时自动隐藏 Agent / SSH / FTP 标签
-- Material 版本每次启动检测：MD2 / MD3 / MD You / MD3 Expressive，默认最高档；
+- Material Design 版本每次启动检测：MD1 / MD2 / MD3 / MD You / MD3 Expressive，默认最高档；
   亮色/暗色/跟随系统；UI 大小 80%–130% 缩放；系统状态栏/导航栏跟随主题
 - 运行时管理：导入 `.tar.gz`、版本兼容校验、删除；App 与运行时版本分离
 - DSH 启动后显示带 `?token=` 的本地链接，一键用浏览器打开
@@ -85,6 +85,8 @@ python3 scripts/build_runtime.py
   opencode 改为 v2.4.3 源码构建的 Node bundle，qemu 下
   `opencode --version` / `serve --service` / Web UI 资源 / `pair` 均通过；
   TUI 因 Node 24 无 `node:ffi` 不可用（详见 `docs/ARCHITECTURE.md`）；
+- 1.0.1：外观页新增 MD1（MaterialComponents Bridge 主题），卡片标题改为
+  「Material Design 版本」；App 版本 1.0.1，仍接受运行时 1.0.0；
 - `minSdk 24`（Android 7.0+），`targetSdk 28`（Termux 同款：允许从应用私有目录执行 proot）；
 - 真机验收清单见 [docs/DEVICE-TEST.md](docs/DEVICE-TEST.md)。
 
@@ -103,3 +105,10 @@ python3 scripts/build_runtime.py
   构建也以现代内核为基线。APK 的 targetSdk 28 是为了让 Android 10+ 允许从应用
   私有目录执行运行时里的 proot（Termux 的 W^X 兼容做法）。
 - 侧载应用，未上架应用商店。
+
+## 许可证
+
+- 代码（`app/`、`scripts/`）：**GPL-3.0-or-later**，全文见 [LICENSE](LICENSE)。
+- 文档（`README.md`、`docs/`、`THIRD_PARTY_NOTICES.md`）：**GPL-3.0-or-later
+  或 CC BY-NC-SA 4.0** 双许可，详见 [docs/LICENSE.md](docs/LICENSE.md)。
+- 第三方组件遵循各自的上游许可，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

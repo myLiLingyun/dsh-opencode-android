@@ -13,13 +13,15 @@ R2. 用改过 `runtimeVersion`（如 1.1.0 或 2.0.0）的归档导入应被拒�
 R3. 「删除运行时」后服务停止、服务标签重新隐藏，files/home 数据保留
 R4. 升级 App（不清数据）后已导入运行时仍可用
 
-## 界面 / 主题（1.0.0）
+## 界面 / 主题（1.0.1）
 
 0. 五个 tab：运行时 / Agent / SSH / FTP / 外观；标题右侧「查看日志」按钮
 0a. Agent 标签同时显示 DSH、OpenCode 两张服务卡；DSH 区域不再显示运行时版本/build，
     也不再显示“服务运行在 APK 内置的 proot 容器中。”
-0b. 外观页默认检测：Android 16+ 为 MD3 Expressive，Android 12–15 为 MD You，
-    低版本为 MD3，MD2 可选；切换立即生效且重启保持
+0b. 外观页卡片标题为「Material Design 版本」；MD1 / MD2 / MD3 始终可选，
+    Android 12–15 额外提供 MD You，Android 16+ 额外提供 MD3 Expressive；
+    默认选中最高档；切换立即生效且重启保持
+0b1. 选择 MD1 后界面正常重建，卡片/按钮/单选/滑块/对话框可用，无主题崩溃
 0c. 亮色/暗色/跟随系统切换；UI 大小滑块 80%–130% 生效且重启保持
 0d. 系统导航栏/状态栏颜色跟随主题，图标亮暗正确
 0e. Android 14/15/16 上 targetSdk 28 的应用仍可安装；proot 能从 files/runtime/rootfs/opt/proot 执行

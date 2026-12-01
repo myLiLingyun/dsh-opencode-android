@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <style name="Theme.DSHOC.MD1" parent="Theme.MaterialComponents.DayNight.NoActionBar.Bridge">
+        <item name="android:windowBackground">?android:attr/colorBackground</item>
+    </style>
+
     <style name="Theme.DSHOC.MD2" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="android:windowBackground">?android:attr/colorBackground</item>
     </style>
