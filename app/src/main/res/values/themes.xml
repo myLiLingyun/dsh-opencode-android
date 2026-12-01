@@ -1,7 +1,132 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.DSHOC.MD1" parent="Theme.MaterialComponents.DayNight.NoActionBar.Bridge">
+        <!-- Bridge inherits AppCompat's near-background grey as colorPrimary.
+             Pin an accessible classic MD1 palette so tabs/buttons stay visible. -->
+        <item name="colorPrimary">@color/palette_indigo_primary</item>
+        <item name="colorControlActivated">@color/palette_indigo_primary</item>
+        <item name="android:colorControlActivated">@color/palette_indigo_primary</item>
+        <item name="colorPrimaryVariant">@color/palette_indigo_primary</item>
+        <item name="colorPrimaryDark">@color/palette_indigo_primary</item>
+        <item name="colorSecondary">@color/palette_indigo_secondary</item>
+        <item name="colorSecondaryVariant">@color/palette_indigo_secondary</item>
+        <item name="colorAccent">@color/palette_indigo_secondary</item>
+        <item name="colorOnPrimary">@color/palette_indigo_on_primary</item>
+        <item name="colorOnSecondary">@color/palette_indigo_on_secondary</item>
+        <item name="colorOnPrimarySurface">@color/palette_indigo_on_primary</item>
         <item name="android:windowBackground">?android:attr/colorBackground</item>
+    </style>
+
+    <style name="ThemeOverlay.DSHOC.Palette.Indigo" parent="">
+        <item name="colorPrimary">@color/palette_indigo_primary</item>
+        <item name="colorControlActivated">@color/palette_indigo_primary</item>
+        <item name="android:colorControlActivated">@color/palette_indigo_primary</item>
+        <item name="colorPrimaryVariant">@color/palette_indigo_primary</item>
+        <item name="colorPrimaryDark">@color/palette_indigo_primary</item>
+        <item name="colorSecondary">@color/palette_indigo_secondary</item>
+        <item name="colorSecondaryVariant">@color/palette_indigo_secondary</item>
+        <item name="colorAccent">@color/palette_indigo_secondary</item>
+        <item name="colorOnPrimary">@color/palette_indigo_on_primary</item>
+        <item name="colorOnSecondary">@color/palette_indigo_on_secondary</item>
+        <item name="colorOnPrimarySurface">@color/palette_indigo_on_primary</item>
+    </style>
+
+    <style name="ThemeOverlay.DSHOC.Palette.Blue" parent="">
+        <item name="colorPrimary">@color/palette_blue_primary</item>
+        <item name="colorControlActivated">@color/palette_blue_primary</item>
+        <item name="android:colorControlActivated">@color/palette_blue_primary</item>
+        <item name="colorPrimaryVariant">@color/palette_blue_primary</item>
+        <item name="colorPrimaryDark">@color/palette_blue_primary</item>
+        <item name="colorSecondary">@color/palette_blue_secondary</item>
+        <item name="colorSecondaryVariant">@color/palette_blue_secondary</item>
+        <item name="colorAccent">@color/palette_blue_secondary</item>
+        <item name="colorOnPrimary">@color/palette_blue_on_primary</item>
+        <item name="colorOnSecondary">@color/palette_blue_on_secondary</item>
+        <item name="colorOnPrimarySurface">@color/palette_blue_on_primary</item>
+    </style>
+
+    <style name="ThemeOverlay.DSHOC.Palette.Green" parent="">
+        <item name="colorPrimary">@color/palette_green_primary</item>
+        <item name="colorControlActivated">@color/palette_green_primary</item>
+        <item name="android:colorControlActivated">@color/palette_green_primary</item>
+        <item name="colorPrimaryVariant">@color/palette_green_primary</item>
+        <item name="colorPrimaryDark">@color/palette_green_primary</item>
+        <item name="colorSecondary">@color/palette_green_secondary</item>
+        <item name="colorSecondaryVariant">@color/palette_green_secondary</item>
+        <item name="colorAccent">@color/palette_green_secondary</item>
+        <item name="colorOnPrimary">@color/palette_green_on_primary</item>
+        <item name="colorOnSecondary">@color/palette_green_on_secondary</item>
+        <item name="colorOnPrimarySurface">@color/palette_green_on_primary</item>
+    </style>
+
+    <style name="ThemeOverlay.DSHOC.Palette.Purple" parent="">
+        <item name="colorPrimary">@color/palette_purple_primary</item>
+        <item name="colorControlActivated">@color/palette_purple_primary</item>
+        <item name="android:colorControlActivated">@color/palette_purple_primary</item>
+        <item name="colorPrimaryVariant">@color/palette_purple_primary</item>
+        <item name="colorPrimaryDark">@color/palette_purple_primary</item>
+        <item name="colorSecondary">@color/palette_purple_secondary</item>
+        <item name="colorSecondaryVariant">@color/palette_purple_secondary</item>
+        <item name="colorAccent">@color/palette_purple_secondary</item>
+        <item name="colorOnPrimary">@color/palette_purple_on_primary</item>
+        <item name="colorOnSecondary">@color/palette_purple_on_secondary</item>
+        <item name="colorOnPrimarySurface">@color/palette_purple_on_primary</item>
+    </style>
+
+    <style name="ThemeOverlay.DSHOC.Palette.Orange" parent="">
+        <item name="colorPrimary">@color/palette_orange_primary</item>
+        <item name="colorControlActivated">@color/palette_orange_primary</item>
+        <item name="android:colorControlActivated">@color/palette_orange_primary</item>
+        <item name="colorPrimaryVariant">@color/palette_orange_primary</item>
+        <item name="colorPrimaryDark">@color/palette_orange_primary</item>
+        <item name="colorSecondary">@color/palette_orange_secondary</item>
+        <item name="colorSecondaryVariant">@color/palette_orange_secondary</item>
+        <item name="colorAccent">@color/palette_orange_secondary</item>
+        <item name="colorOnPrimary">@color/palette_orange_on_primary</item>
+        <item name="colorOnSecondary">@color/palette_orange_on_secondary</item>
+        <item name="colorOnPrimarySurface">@color/palette_orange_on_primary</item>
+    </style>
+
+    <style name="ThemeOverlay.DSHOC.Palette.Cyan" parent="">
+        <item name="colorPrimary">@color/palette_cyan_primary</item>
+        <item name="colorControlActivated">@color/palette_cyan_primary</item>
+        <item name="android:colorControlActivated">@color/palette_cyan_primary</item>
+        <item name="colorPrimaryVariant">@color/palette_cyan_primary</item>
+        <item name="colorPrimaryDark">@color/palette_cyan_primary</item>
+        <item name="colorSecondary">@color/palette_cyan_secondary</item>
+        <item name="colorSecondaryVariant">@color/palette_cyan_secondary</item>
+        <item name="colorAccent">@color/palette_cyan_secondary</item>
+        <item name="colorOnPrimary">@color/palette_cyan_on_primary</item>
+        <item name="colorOnSecondary">@color/palette_cyan_on_secondary</item>
+        <item name="colorOnPrimarySurface">@color/palette_cyan_on_primary</item>
+    </style>
+
+    <style name="ThemeOverlay.DSHOC.Palette.Red" parent="">
+        <item name="colorPrimary">@color/palette_red_primary</item>
+        <item name="colorControlActivated">@color/palette_red_primary</item>
+        <item name="android:colorControlActivated">@color/palette_red_primary</item>
+        <item name="colorPrimaryVariant">@color/palette_red_primary</item>
+        <item name="colorPrimaryDark">@color/palette_red_primary</item>
+        <item name="colorSecondary">@color/palette_red_secondary</item>
+        <item name="colorSecondaryVariant">@color/palette_red_secondary</item>
+        <item name="colorAccent">@color/palette_red_secondary</item>
+        <item name="colorOnPrimary">@color/palette_red_on_primary</item>
+        <item name="colorOnSecondary">@color/palette_red_on_secondary</item>
+        <item name="colorOnPrimarySurface">@color/palette_red_on_primary</item>
+    </style>
+
+    <style name="ThemeOverlay.DSHOC.Palette.Slate" parent="">
+        <item name="colorPrimary">@color/palette_slate_primary</item>
+        <item name="colorControlActivated">@color/palette_slate_primary</item>
+        <item name="android:colorControlActivated">@color/palette_slate_primary</item>
+        <item name="colorPrimaryVariant">@color/palette_slate_primary</item>
+        <item name="colorPrimaryDark">@color/palette_slate_primary</item>
+        <item name="colorSecondary">@color/palette_slate_secondary</item>
+        <item name="colorSecondaryVariant">@color/palette_slate_secondary</item>
+        <item name="colorAccent">@color/palette_slate_secondary</item>
+        <item name="colorOnPrimary">@color/palette_slate_on_primary</item>
+        <item name="colorOnSecondary">@color/palette_slate_on_secondary</item>
+        <item name="colorOnPrimarySurface">@color/palette_slate_on_primary</item>
     </style>
 
     <style name="Theme.DSHOC.MD2" parent="Theme.MaterialComponents.DayNight.NoActionBar">

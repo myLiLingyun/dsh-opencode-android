@@ -8,4 +8,48 @@
     <color name="ok">#4ADE80</color>
     <color name="err">#F87171</color>
     <color name="link">#8AB4F8</color>
+
+    <!-- Optional palettes (dark). -->
+    <color name="palette_default_swatch">#B0BEC5</color>
+    <color name="palette_default_on_swatch">#102027</color>
+
+    <color name="palette_indigo_primary">#9FA8DA</color>
+    <color name="palette_indigo_on_primary">#1A1B1F</color>
+    <color name="palette_indigo_secondary">#F48FB1</color>
+    <color name="palette_indigo_on_secondary">#1A1B1F</color>
+
+    <color name="palette_blue_primary">#90CAF9</color>
+    <color name="palette_blue_on_primary">#0D1B2A</color>
+    <color name="palette_blue_secondary">#FFAB91</color>
+    <color name="palette_blue_on_secondary">#1A1B1F</color>
+
+    <color name="palette_green_primary">#A5D6A7</color>
+    <color name="palette_green_on_primary">#102010</color>
+    <color name="palette_green_secondary">#F48FB1</color>
+    <color name="palette_green_on_secondary">#1A1B1F</color>
+
+    <color name="palette_purple_primary">#CE93D8</color>
+    <color name="palette_purple_on_primary">#1A1020</color>
+    <color name="palette_purple_secondary">#80CBC4</color>
+    <color name="palette_purple_on_secondary">#10201E</color>
+
+    <color name="palette_orange_primary">#FFCC80</color>
+    <color name="palette_orange_on_primary">#2A1A00</color>
+    <color name="palette_orange_secondary">#90CAF9</color>
+    <color name="palette_orange_on_secondary">#0D1B2A</color>
+
+    <color name="palette_cyan_primary">#80CBC4</color>
+    <color name="palette_cyan_on_primary">#10201E</color>
+    <color name="palette_cyan_secondary">#F48FB1</color>
+    <color name="palette_cyan_on_secondary">#1A1B1F</color>
+
+    <color name="palette_red_primary">#EF9A9A</color>
+    <color name="palette_red_on_primary">#2A1010</color>
+    <color name="palette_red_secondary">#90CAF9</color>
+    <color name="palette_red_on_secondary">#0D1B2A</color>
+
+    <color name="palette_slate_primary">#B0BEC5</color>
+    <color name="palette_slate_on_primary">#102027</color>
+    <color name="palette_slate_secondary">#80CBC4</color>
+    <color name="palette_slate_on_secondary">#10201E</color>
 </resources>

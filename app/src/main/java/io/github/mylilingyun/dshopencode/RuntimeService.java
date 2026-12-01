@@ -10,7 +10,7 @@ import android.content.pm.ServiceInfo;
 import android.os.Build;
 import android.os.IBinder;
 
-/** Foreground service that keeps the local runtime alive and restores it after restarts. */
+/** Foreground service that keeps the local runtime alive. */
 public final class RuntimeService extends Service {
     public static final String ACTION_START = "io.github.mylilingyun.dshopencode.action.START";
     public static final String ACTION_STOP_ALL = "io.github.mylilingyun.dshopencode.action.STOP_ALL";
@@ -32,7 +32,6 @@ public final class RuntimeService extends Service {
             return START_STICKY;
         }
         controller.ensureRuntime();
-        controller.restore();
         return START_STICKY;
     }
 

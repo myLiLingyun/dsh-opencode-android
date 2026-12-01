@@ -3,13 +3,20 @@ package io.github.mylilingyun.dshopencode;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.os.Build;
+import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
+import android.widget.RadioButton;
 
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.appcompat.widget.SwitchCompat;
+import androidx.core.graphics.ColorUtils;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
+import androidx.core.widget.CompoundButtonCompat;
 
 import com.google.android.material.color.DynamicColors;
 import com.google.android.material.color.MaterialColors;
@@ -34,10 +41,14 @@ public final class ThemeManager {
     public static final String MODE_LIGHT = "light";
     public static final String MODE_DARK = "dark";
 
+    /** "default" keeps each Material generation's own colors (MD You stays dynamic). */
+    public static final String PALETTE_DEFAULT = "default";
+
     private static final String PREFS = "runtime";
     private static final String KEY_MD = "appearance_md";
     private static final String KEY_MODE = "appearance_mode";
     private static final String KEY_SCALE = "appearance_ui_scale";
+    private static final String KEY_PALETTE = "appearance_palette";
 
     private static volatile List<Integer> cachedSupport;
 
@@ -105,6 +116,143 @@ public final class ThemeManager {
 
     public static void apply(android.app.Activity activity) {
         activity.setTheme(themeRes(selected(activity)));
+        int overlay = paletteOverlay(palette(activity));
+        if (overlay != 0) activity.getTheme().applyStyle(overlay, true);
+    }
+
+    /**
+     * Material radio/switch widgets resolve different theme roles across MD1,
+     * MD2 and MD3 (or clear the M3 tint entirely). Tint them explicitly so the
+     * selected palette is consistent on every Material generation.
+     */
+    public static void applyControlTints(View root) {
+        if (root == null) return;
+        if (root instanceof RadioButton) {
+            CompoundButtonCompat.setButtonTintList((RadioButton) root,
+                    controlTintList(root, true));
+        } else if (root instanceof SwitchCompat) {
+            SwitchCompat sw = (SwitchCompat) root;
+            sw.setThumbTintList(controlTintList(root, true));
+            sw.setTrackTintList(controlTintList(root, false));
+        }
+        if (root instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) root;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                applyControlTints(group.getChildAt(i));
+            }
+        }
+    }
+
+    private static ColorStateList controlTintList(View view, boolean radioOrThumb) {
+        int primary = MaterialColors.getColor(view,
+                androidx.appcompat.R.attr.colorPrimary, 0xFF3F51B5);
+        int onSurface = MaterialColors.getColor(view,
+                com.google.android.material.R.attr.colorOnSurface, 0xFF000000);
+        int checked;
+        int unchecked;
+        int disabledChecked;
+        int disabledUnchecked;
+        if (radioOrThumb) {
+            checked = primary;
+            unchecked = ColorUtils.setAlphaComponent(onSurface, Math.round(0.54f * 255));
+            disabledChecked = ColorUtils.setAlphaComponent(primary, Math.round(0.38f * 255));
+            disabledUnchecked = ColorUtils.setAlphaComponent(onSurface, Math.round(0.38f * 255));
+        } else {
+            checked = ColorUtils.setAlphaComponent(primary, Math.round(0.54f * 255));
+            unchecked = ColorUtils.setAlphaComponent(onSurface, Math.round(0.12f * 255));
+            disabledChecked = ColorUtils.setAlphaComponent(primary, Math.round(0.12f * 255));
+            disabledUnchecked = ColorUtils.setAlphaComponent(onSurface, Math.round(0.12f * 255));
+        }
+        int[][] states = new int[][]{
+                {android.R.attr.state_enabled, android.R.attr.state_checked},
+                {android.R.attr.state_enabled, -android.R.attr.state_checked},
+                {-android.R.attr.state_enabled, android.R.attr.state_checked},
+                {-android.R.attr.state_enabled, -android.R.attr.state_checked}
+        };
+        return new ColorStateList(states,
+                new int[]{checked, unchecked, disabledChecked, disabledUnchecked});
+    }
+
+    // --------------------------------------------------------- color palettes
+    public static List<String> palettes() {
+        List<String> list = new ArrayList<>();
+        list.add(PALETTE_DEFAULT);
+        list.add("indigo");
+        list.add("blue");
+        list.add("green");
+        list.add("purple");
+        list.add("orange");
+        list.add("cyan");
+        list.add("red");
+        list.add("slate");
+        return list;
+    }
+
+    public static String palette(Context context) {
+        String saved = prefs(context).getString(KEY_PALETTE, PALETTE_DEFAULT);
+        return palettes().contains(saved) ? saved : PALETTE_DEFAULT;
+    }
+
+    public static void setPalette(Context context, String palette) {
+        if (!palettes().contains(palette)) palette = PALETTE_DEFAULT;
+        prefs(context).edit().putString(KEY_PALETTE, palette).apply();
+    }
+
+    /** Zero means no overlay: keep the selected Material generation's own colors. */
+    public static int paletteOverlay(String palette) {
+        switch (palette) {
+            case "indigo": return R.style.ThemeOverlay_DSHOC_Palette_Indigo;
+            case "blue": return R.style.ThemeOverlay_DSHOC_Palette_Blue;
+            case "green": return R.style.ThemeOverlay_DSHOC_Palette_Green;
+            case "purple": return R.style.ThemeOverlay_DSHOC_Palette_Purple;
+            case "orange": return R.style.ThemeOverlay_DSHOC_Palette_Orange;
+            case "cyan": return R.style.ThemeOverlay_DSHOC_Palette_Cyan;
+            case "red": return R.style.ThemeOverlay_DSHOC_Palette_Red;
+            case "slate": return R.style.ThemeOverlay_DSHOC_Palette_Slate;
+            default: return 0;
+        }
+    }
+
+    public static int paletteColorRes(String palette) {
+        switch (palette) {
+            case "indigo": return R.color.palette_indigo_primary;
+            case "blue": return R.color.palette_blue_primary;
+            case "green": return R.color.palette_green_primary;
+            case "purple": return R.color.palette_purple_primary;
+            case "orange": return R.color.palette_orange_primary;
+            case "cyan": return R.color.palette_cyan_primary;
+            case "red": return R.color.palette_red_primary;
+            case "slate": return R.color.palette_slate_primary;
+            default: return R.color.palette_default_swatch;
+        }
+    }
+
+    public static int paletteOnColorRes(String palette) {
+        switch (palette) {
+            case "indigo": return R.color.palette_indigo_on_primary;
+            case "blue": return R.color.palette_blue_on_primary;
+            case "green": return R.color.palette_green_on_primary;
+            case "purple": return R.color.palette_purple_on_primary;
+            case "orange": return R.color.palette_orange_on_primary;
+            case "cyan": return R.color.palette_cyan_on_primary;
+            case "red": return R.color.palette_red_on_primary;
+            case "slate": return R.color.palette_slate_on_primary;
+            default: return R.color.palette_default_on_swatch;
+        }
+    }
+
+    public static int paletteLabelRes(String palette) {
+        switch (palette) {
+            case "indigo": return R.string.palette_indigo;
+            case "blue": return R.string.palette_blue;
+            case "green": return R.string.palette_green;
+            case "purple": return R.string.palette_purple;
+            case "orange": return R.string.palette_orange;
+            case "cyan": return R.string.palette_cyan;
+            case "red": return R.string.palette_red;
+            case "slate": return R.string.palette_slate;
+            default: return R.string.palette_default;
+        }
     }
 
     // ------------------------------------------------------------ UI scale

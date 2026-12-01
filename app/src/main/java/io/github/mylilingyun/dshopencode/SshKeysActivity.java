@@ -44,6 +44,7 @@ public final class SshKeysActivity extends AppCompatActivity {
         ThemeManager.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_ssh_keys);
+        ThemeManager.applyControlTints(findViewById(android.R.id.content));
         ThemeManager.applyBars(this);
         controller = RuntimeController.get(this);
 

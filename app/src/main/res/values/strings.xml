@@ -119,6 +119,18 @@
     <string name="ui_scale">UI 大小</string>
     <string name="ui_scale_value">当前：%1$d%%（拖动滑块后生效）</string>
     <string name="appearance_restart_note">切换 Material Design 版本会重建界面，服务状态不受影响。</string>
+    <string name="palette_title">调色盘</string>
+    <string name="palette_current">当前：%1$s</string>
+    <string name="palette_hint">调色盘应用于所有 Material Design 版本；选择「默认」保留各版本原色（MD You 继续动态取色）。</string>
+    <string name="palette_default">默认</string>
+    <string name="palette_indigo">靛蓝</string>
+    <string name="palette_blue">蓝色</string>
+    <string name="palette_green">绿色</string>
+    <string name="palette_purple">紫色</string>
+    <string name="palette_orange">橙色</string>
+    <string name="palette_cyan">青色</string>
+    <string name="palette_red">红色</string>
+    <string name="palette_slate">蓝灰</string>
 
     <string name="runtime_title">运行时管理</string>
     <string name="runtime_not_installed">未安装运行时</string>

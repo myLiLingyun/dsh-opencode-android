@@ -4,12 +4,14 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.PowerManager;
 import android.provider.Settings;
 import android.text.InputType;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -20,6 +22,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.content.ContextCompat;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.button.MaterialButtonToggleGroup;
@@ -95,6 +98,8 @@ public final class MainActivity extends AppCompatActivity implements RuntimeCont
 
     private MaterialButtonToggleGroup themeModeGroup;
     private RadioGroup mdGroup;
+    private MaterialButtonToggleGroup paletteGroup;
+    private TextView paletteLabel;
     private TextView uiScaleLabel;
     private Slider uiScaleSlider;
 
@@ -184,6 +189,8 @@ public final class MainActivity extends AppCompatActivity implements RuntimeCont
 
         themeModeGroup = findViewById(R.id.themeModeGroup);
         mdGroup = findViewById(R.id.mdGroup);
+        paletteGroup = findViewById(R.id.paletteGroup);
+        paletteLabel = findViewById(R.id.paletteLabel);
 
         runtimeStatus = findViewById(R.id.runtimeStatus);
         runtimeDetail = findViewById(R.id.runtimeDetail);
@@ -200,7 +207,9 @@ public final class MainActivity extends AppCompatActivity implements RuntimeCont
         setupTabs(savedInstanceState);
         setupListeners();
         buildAppearance();
+        buildPalette();
         setupUiScale();
+        ThemeManager.applyControlTints(findViewById(android.R.id.content));
         ThemeManager.applyBars(this);
 
         startRuntimeService();
@@ -302,7 +311,6 @@ public final class MainActivity extends AppCompatActivity implements RuntimeCont
             rb.setId(View.generateViewId());
             rb.setTag(md);
             rb.setText(ThemeManager.label(md));
-            rb.setButtonTintList(null);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
             mdGroup.addView(rb, lp);
@@ -317,6 +325,63 @@ public final class MainActivity extends AppCompatActivity implements RuntimeCont
                 recreate();
             }
         });
+    }
+
+    private void buildPalette() {
+        paletteGroup.removeAllViews();
+        for (String palette : ThemeManager.palettes()) {
+            MaterialButton swatch = new MaterialButton(this);
+            swatch.setId(View.generateViewId());
+            swatch.setTag(palette);
+            swatch.setCheckable(true);
+            swatch.setSingleLine(true);
+            swatch.setGravity(Gravity.CENTER);
+            swatch.setMinWidth(0);
+            swatch.setMinimumWidth(0);
+            swatch.setMinHeight(0);
+            swatch.setMinimumHeight(0);
+            swatch.setInsetTop(dp(2));
+            swatch.setInsetBottom(dp(2));
+            swatch.setInsetLeft(dp(3));
+            swatch.setInsetRight(dp(3));
+            swatch.setPadding(0, 0, 0, 0);
+            swatch.setCornerRadius(dp(22));
+            swatch.setBackgroundTintList(ColorStateList.valueOf(
+                    ContextCompat.getColor(this, ThemeManager.paletteColorRes(palette))));
+            swatch.setTextColor(ContextCompat.getColor(this,
+                    ThemeManager.paletteOnColorRes(palette)));
+            swatch.setTextSize(18f);
+            swatch.setContentDescription(getString(ThemeManager.paletteLabelRes(palette)));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(44), dp(44));
+            lp.setMargins(dp(4), dp(2), dp(4), dp(2));
+            paletteGroup.addView(swatch, lp);
+        }
+        paletteGroup.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
+            if (updating || !isChecked) return;
+            View v = group.findViewById(checkedId);
+            if (v == null) return;
+            String palette = (String) v.getTag();
+            if (!palette.equals(ThemeManager.palette(this))) {
+                ThemeManager.setPalette(this, palette);
+                recreate();
+            }
+        });
+    }
+
+    private void renderPalette() {
+        String selected = ThemeManager.palette(this);
+        int selectedId = View.NO_ID;
+        for (int i = 0; i < paletteGroup.getChildCount(); i++) {
+            View child = paletteGroup.getChildAt(i);
+            if (!(child instanceof MaterialButton)) continue;
+            MaterialButton swatch = (MaterialButton) child;
+            boolean checked = selected.equals(swatch.getTag());
+            swatch.setText(checked ? "✓" : "");
+            if (checked) selectedId = swatch.getId();
+        }
+        if (selectedId != View.NO_ID) paletteGroup.check(selectedId);
+        paletteLabel.setText(getString(R.string.palette_current,
+                getString(ThemeManager.paletteLabelRes(selected))));
     }
 
     private void setupUiScale() {
@@ -522,6 +587,7 @@ public final class MainActivity extends AppCompatActivity implements RuntimeCont
                     ((MaterialRadioButton) v).setChecked(true);
                 }
             }
+            renderPalette();
         } finally {
             updating = false;
         }
@@ -551,6 +617,10 @@ public final class MainActivity extends AppCompatActivity implements RuntimeCont
 
     private static String text(EditText e) {
         return e.getText() == null ? "" : e.getText().toString();
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     private void updateBatteryCard() {

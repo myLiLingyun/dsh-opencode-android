@@ -120,13 +120,17 @@ public final class RuntimeController {
         filesDir = context.getFilesDir();
         rootfs = new File(filesDir, "runtime/rootfs");
         prootDir = new File(rootfs, "opt/proot");
-        dshEnabled = prefs.getBoolean("dsh_enabled", false);
-        ocEnabled = prefs.getBoolean("oc_enabled", false);
+        // Service switches are runtime state only: never restore them across
+        // process restarts, and drop values written by older versions.
+        dshEnabled = false;
+        ocEnabled = false;
+        sshEnabled = false;
+        ftpEnabled = false;
+        prefs.edit().remove("dsh_enabled").remove("oc_enabled")
+                .remove("ssh_enabled").remove("ftp_enabled").apply();
         home = new File(filesDir, "home");
         tmp = new File(filesDir, "tmp");
         l2s = new File(filesDir, "l2s");
-        sshEnabled = prefs.getBoolean("ssh_enabled", false);
-        ftpEnabled = prefs.getBoolean("ftp_enabled", false);
         sshPort = prefs.getInt("ssh_port", 2222);
         sshBind = prefs.getString("ssh_bind", "127.0.0.1");
         sshForwardMode = prefs.getString("ssh_forward_mode", null);
@@ -275,22 +279,8 @@ public final class RuntimeController {
         worker.execute(this::ensureRuntimeSync);
     }
 
-    /** Called by the foreground service after a restart: resume persisted switches. */
-    public void restore() {
-        worker.execute(() -> {
-            ensureRuntimeSync();
-            if (runtimeReady) {
-                if (dshEnabled && dshProc == null) startDshInternal();
-                if (ocEnabled && ocProc == null) startOcInternal();
-                if (sshEnabled && ssh.phase() != SshManager.Phase.RUNNING) startSshInternal();
-                if (ftpEnabled) startFtpInternal();
-            }
-        });
-    }
-
     public void setDshEnabled(boolean enabled) {
         dshEnabled = enabled;
-        prefs.edit().putBoolean("dsh_enabled", enabled).apply();
         worker.execute(() -> {
             if (enabled) {
                 ensureRuntimeSync();
@@ -304,7 +294,6 @@ public final class RuntimeController {
 
     public void setOcEnabled(boolean enabled) {
         ocEnabled = enabled;
-        prefs.edit().putBoolean("oc_enabled", enabled).apply();
         worker.execute(() -> {
             if (enabled) {
                 ensureRuntimeSync();
@@ -348,7 +337,7 @@ public final class RuntimeController {
     }
 
     public void stopAll() {
-        worker.execute(() -> stopAllInternal(true));
+        worker.execute(() -> stopAllInternal());
     }
 
     // ------------------------------------------------------------- installation
@@ -509,7 +498,7 @@ public final class RuntimeController {
                 // Validation passed: now stop everything and clear the switches.
                 // Services are intentionally left stopped after import, so a
                 // checked switch would be lying about their state.
-                stopAllInternal(true);
+                stopAllInternal();
 
                 File runtimeDir = new File(filesDir, "runtime");
                 File tmpDir = new File(filesDir, "runtime.tmp");
@@ -552,7 +541,7 @@ public final class RuntimeController {
     /** Remove the extracted runtime; service toggles are cleared. */
     public void deleteRuntime() {
         worker.execute(() -> {
-            stopAllInternal(true);
+            stopAllInternal();
             deleteRecursive(new File(filesDir, "runtime"));
             runtimeReady = false;
             runtimeError = null;
@@ -564,15 +553,11 @@ public final class RuntimeController {
         });
     }
 
-    private void stopAllInternal(boolean clearPrefs) {
+    private void stopAllInternal() {
         dshEnabled = false;
         ocEnabled = false;
         sshEnabled = false;
         ftpEnabled = false;
-        if (clearPrefs) {
-            prefs.edit().putBoolean("dsh_enabled", false).putBoolean("oc_enabled", false)
-                    .putBoolean("ssh_enabled", false).putBoolean("ftp_enabled", false).apply();
-        }
         stopDshInternal();
         stopOcInternal();
         ssh.stop();
@@ -783,7 +768,6 @@ public final class RuntimeController {
     // ------------------------------------------------------------------ ssh
     public void setSshEnabled(boolean enabled) {
         sshEnabled = enabled;
-        prefs.edit().putBoolean("ssh_enabled", enabled).apply();
         worker.execute(() -> {
             if (enabled) {
                 ensureRuntimeSync();
@@ -842,7 +826,6 @@ public final class RuntimeController {
     // ------------------------------------------------------------------ ftp
     public void setFtpEnabled(boolean enabled) {
         ftpEnabled = enabled;
-        prefs.edit().putBoolean("ftp_enabled", enabled).apply();
         worker.execute(() -> {
             if (enabled) startFtpInternal();
             else ftpServer.stop();

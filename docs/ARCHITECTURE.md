@@ -8,7 +8,7 @@ RuntimeController（单例，单线程 worker）
         │ 从 SAF 导入 dsh-opencode-runtime-<ver>-arm64.tar.gz
         │ 先校验 manifest.json 版本，再解压到 files/runtime/{manifest.json,rootfs}
         │ proot 也在 rootfs/opt/proot，targetSdk 28 允许从应用私有目录执行
-        │ 持久化开关：SharedPreferences("runtime")
+        │ 持久化主题/端口等设置；服务开关只在当前进程内有效，不持久化
         ▼
 ProotRunner  →  files/runtime/rootfs/opt/proot/bin/proot（应用私有目录）
         │         targetSdk 28 允许从 filesDir 执行
@@ -106,7 +106,7 @@ bundle 自带的 shebang 含 `--experimental-ffi`（Node 26.1+ 才有），Node 
   `<distro>-<distroVersion>`，再按固定顺序逐行显示组件。schema 3 旧归档
   （components 数组）会被拒绝，需用当前脚本重新生成。
 - 兼容规则：运行时主版本 == App 主版本，且运行时版本 ≤ App 版本。
-  App 1.0.1 接受 1.0.0；不兼容时隐藏服务标签并提示重新导入。
+  App 1.0.2 接受 1.0.0；不兼容时隐藏服务标签并提示重新导入。
 - 未安装运行时时只显示「运行时 / 外观」两个标签。
 
 ## 已知取舍
