@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DSH + OpenCode</string>
+    <string name="view_log">查看日志</string>
+    <string name="log_title">运行日志</string>
+    <string name="copy_log">复制日志</string>
+    <string name="close">关闭</string>
+
+    <string name="tab_runtime">运行时</string>
+    <string name="tab_agent">Agent</string>
+    <string name="tab_ssh">SSH</string>
+    <string name="tab_ftp">FTP</string>
+    <string name="tab_appearance">外观</string>
+
+    <string name="status_idle">未启动</string>
+    <string name="status_starting">启动中…</string>
+    <string name="status_running">运行中</string>
+    <string name="status_stopping">正在停止…</string>
+    <string name="status_error">出错</string>
+
+    <string name="battery_title">建议关闭电池优化</string>
+    <string name="battery_body">系统可能会冻结后台服务。允许「DSH + OpenCode」不受电池优化限制后，服务才能长时间运行。</string>
+    <string name="battery_action">去关闭</string>
+    <string name="battery_later">暂不处理</string>
+
+    <string name="dsh_title">DeepSeek Harness</string>
+    <string name="dsh_desc">本机 127.0.0.1 上的 DSH Web 服务</string>
+    <string name="opencode_title">OpenCode</string>
+    <string name="opencode_desc">本机 127.0.0.1 上的 OpenCode 服务</string>
+    <string name="open_link">打开</string>
+    <string name="copy_link">复制</string>
+    <string name="copy_address">复制地址</string>
+    <string name="pair_action">Pair 一次</string>
+    <string name="pair_hint">Pair 链接一次性有效，5 分钟后过期；请用本机浏览器打开。</string>
+    <string name="pair_confirm_title">生成 opencode Pair 链接？</string>
+    <string name="pair_confirm_body">应用会执行 opencode pair，并生成一个仅本机可用、一次性、5 分钟内有效的登录链接。是否继续？</string>
+    <string name="cancel">取消</string>
+    <string name="continue_action">继续</string>
+    <string name="confirm">确认</string>
+    <string name="delete">删除</string>
+
+    <string name="notif_title">本地服务运行中</string>
+    <string name="notif_text">本地服务常驻中，点按返回应用</string>
+    <string name="notif_stop">停止全部</string>
+    <string name="preparing">首次启动：正在解压离线运行时（%1$d%%）</string>
+    <string name="preparing_wait">首次启动需要解压约 1.3GB 的离线环境，请保持屏幕常亮。</string>
+    <string name="storage_low">存储空间不足，至少需要 1.5GB 可用空间。</string>
+    <string name="runtime_failed">运行时准备失败：%1$s</string>
+    <string name="toast_copied">已复制</string>
+    <string name="toast_no_browser">没有可用的浏览器</string>
+    <string name="toast_need_ready">运行时尚未就绪</string>
+    <string name="toast_pair_running">正在生成 Pair 链接…</string>
+    <string name="toast_pair_failed">Pair 失败，请查看日志</string>
+    <string name="stop_all">停止全部</string>
+    <string name="open_failed">打开失败：%1$s</string>
+
+    <string name="ssh_title">SSH 服务</string>
+    <string name="ssh_desc">proot 容器内的 OpenSSH sshd，仅公钥登录（root）</string>
+    <string name="ssh_connection_title">连接设置</string>
+    <string name="ssh_port">端口</string>
+    <string name="bind_address">绑定地址</string>
+    <string name="bind_loopback">127.0.0.1（仅本机）</string>
+    <string name="bind_any">0.0.0.0（局域网）</string>
+    <string name="apply_restart">应用并重启</string>
+    <string name="apply">应用</string>
+
+    <string name="ssh_forward_title">端口转发</string>
+    <string name="forward_mode_off">关</string>
+    <string name="forward_mode_auto">自动</string>
+    <string name="forward_mode_manual">手动</string>
+    <string name="forward_auto_hint">自动：固定放行 DSH（127.0.0.1:3080）和 opencode（127.0.0.1:4096）端口，不检测服务是否运行。</string>
+    <string name="forward_restart_notice">更改端口转发配置将立即重启sshd。</string>
+    <string name="forward_policy">AllowTcpForwarding</string>
+    <string name="fwd_no">no</string>
+    <string name="fwd_local">local</string>
+    <string name="fwd_yes">yes</string>
+    <string name="fwd_remote">remote</string>
+    <string name="x11_forwarding">允许 X11 转发</string>
+    <string name="permit_open_hint">PermitOpen（每行 host:port）</string>
+    <string name="permit_open_desc">手动模式：PermitOpen 留空表示不限制目标；每行一个 host:port，例如 127.0.0.1:3080。</string>
+    <string name="ssh_keys_title">登录公钥</string>
+    <string name="ssh_keys_desc">对应 proot 内的 /root/.ssh/authorized_keys，每行一把公钥。</string>
+    <string name="manage_keys">管理公钥</string>
+    <string name="ssh_warning">SSH 使用密钥认证、无密码登录；绑定 0.0.0.0 时请确保网络可信。</string>
+
+    <string name="ssh_keys_empty">还没有公钥。点「添加公钥」粘贴或输入一行 authorized_keys。</string>
+    <string name="add_key">添加公钥</string>
+    <string name="delete_key_title">删除这把公钥？</string>
+    <string name="delete_key_body">删除后，持有对应私钥的客户端将无法再登录。</string>
+    <string name="add_key_title">添加公钥</string>
+    <string name="key_hint">ssh-ed25519 AAAA... comment</string>
+    <string name="paste_clipboard">从剪贴板粘贴</string>
+    <string name="clipboard_title">剪贴板内容</string>
+    <string name="clipboard_use">使用这段内容</string>
+    <string name="clipboard_empty">剪贴板为空或不可读</string>
+    <string name="key_invalid">不是有效的 authorized_keys 行</string>
+    <string name="key_duplicate">这把公钥已经存在</string>
+    <string name="key_saved">公钥已添加</string>
+    <string name="key_deleted">公钥已删除</string>
+    <string name="key_source">公钥列表</string>
+
+    <string name="ftp_title">FTP 文件服务</string>
+    <string name="ftp_desc">应用内置 FTP 服务端，根目录为 proot 的 /root/ftp/</string>
+    <string name="ftp_settings">服务设置</string>
+    <string name="ftp_port">端口</string>
+    <string name="ftp_user">用户名</string>
+    <string name="ftp_password">密码</string>
+    <string name="ftp_regenerate">重新生成密码</string>
+    <string name="ftp_warning">FTP 为明文协议，仅在可信网络使用；默认只绑定本机。仅支持被动模式（PASV/EPSV）。</string>
+    <string name="ftp_root_path">根目录：/root/ftp/ （宿主 files/home/ftp）</string>
+    <string name="ftp_address_fmt">ftp://%1$s:%2$d/</string>
+    <string name="ftp_error_auth">用户名或密码错误</string>
+
+    <string name="appearance_mode">主题模式</string>
+    <string name="mode_system">跟随系统</string>
+    <string name="mode_light">亮色</string>
+    <string name="mode_dark">暗色</string>
+    <string name="appearance_md">Material 版本</string>
+    <string name="ui_scale">UI 大小</string>
+    <string name="ui_scale_value">当前：%1$d%%（拖动滑块后生效）</string>
+    <string name="appearance_restart_note">切换 Material 版本会重建界面，服务状态不受影响。</string>
+
+    <string name="runtime_title">运行时管理</string>
+    <string name="runtime_not_installed">未安装运行时</string>
+    <string name="runtime_installed">已安装运行时 %1$s</string>
+    <string name="runtime_incompatible">运行时不可用：%1$s</string>
+    <string name="runtime_import">导入运行时…</string>
+    <string name="runtime_delete">删除运行时</string>
+    <string name="runtime_delete_title">删除已解压的运行时？</string>
+    <string name="runtime_delete_body">会停止所有服务并删除运行时文件；files/home 里的会话、SSH 公钥、FTP 文件会保留。</string>
+    <string name="runtime_importing">正在导入运行时…</string>
+    <string name="runtime_import_done">运行时导入完成</string>
+    <string name="runtime_import_failed">导入失败：%1$s</string>
+    <string name="runtime_app_version">App 版本：%1$s</string>
+    <string name="runtime_detail">%1$s
+build %2$s</string>
+    <string name="runtime_components">组件：%1$s</string>
+    <string name="runtime_compat">可导入运行时：主版本必须与 App 相同，且次版本 ≤ %1$s（补丁号不参与比较）。</string>
+    <string name="runtime_import_hint">用系统文件选择器选择运行时归档（.tar.gz）导入；已安装运行时后再次导入，版本必须高于已安装版本。</string>
+    <string name="runtime_need_service">请先导入运行时</string>
+</resources>

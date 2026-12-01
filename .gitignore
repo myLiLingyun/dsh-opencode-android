@@ -1,0 +1,12 @@
+.gradle/
+build/
+local.properties
+vendor/
+app/src/main/assets/runtime/
+app/src/main/jniLibs/
+*.log
+__pycache__/
+*.pyc
+dist/
+*.apk
+*.aab

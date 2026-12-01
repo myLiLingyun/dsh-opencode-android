@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="code_bg">#F2F4F8</color>
+    <color name="muted">#5F6B7A</color>
+    <color name="warn_bg">#FFF6E0</color>
+    <color name="warn_stroke">#E8C97A</color>
+    <color name="warn_text">#8A5A00</color>
+    <color name="ok">#2E7D32</color>
+    <color name="err">#B3261E</color>
+    <color name="link">#1565C0</color>
+</resources>
