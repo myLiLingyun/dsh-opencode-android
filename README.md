@@ -108,7 +108,8 @@ python3 scripts/build_runtime.py
 
 ## 许可证
 
-- 代码（`app/`、`scripts/`）：**GPL-3.0-or-later**，全文见 [LICENSE](LICENSE)。
+- 代码（`app/`、`scripts/`）：**GPL-3.0-or-later**，全文见 [LICENSE](LICENSE)，
+  版权与 “or later” 声明见 [COPYRIGHT](COPYRIGHT)。
 - 文档（`README.md`、`docs/`、`THIRD_PARTY_NOTICES.md`）：**GPL-3.0-or-later
   或 CC BY-NC-SA 4.0** 双许可，详见 [docs/LICENSE.md](docs/LICENSE.md)。
 - 第三方组件遵循各自的上游许可，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
